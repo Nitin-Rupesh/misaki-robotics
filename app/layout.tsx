@@ -46,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className="font-sans min-h-screen bg-lightBg dark:bg-darkBg text-navy dark:text-white antialiased"
+        className="font-sans min-h-screen bg-darkBg text-white antialiased"
       >
         <ThemeProvider>
           <div className="flex flex-col min-h-screen">

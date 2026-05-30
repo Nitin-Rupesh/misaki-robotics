@@ -44,7 +44,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-navy/10 dark:border-white/5 bg-lightSectionBg dark:bg-darkBg transition-colors duration-300">
+    <footer className="border-t border-white/5 bg-darkBg">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-6 mb-12">
           {/* Brand Info Column */}
@@ -56,7 +56,7 @@ export default function Footer() {
                 className="h-8 w-auto object-contain"
               />
             </Link>
-            <p className="text-xs text-grayText dark:text-mutedText leading-relaxed">
+            <p className="text-xs text-mutedText leading-relaxed">
               Redefining commercial facilities maintenance with fully autonomous bathroom disinfection systems powered by proprietary HiveOS.
             </p>
             <div className="flex gap-3 pt-2">
@@ -64,7 +64,7 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-navy/5 hover:bg-primary/10 dark:bg-white/5 dark:hover:bg-primary/10 text-navy/70 hover:text-primary dark:text-white/70 dark:hover:text-primary transition-colors"
+                className="p-2 rounded-lg bg-white/5 hover:bg-primary/10 text-white/70 hover:text-primary transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -72,13 +72,13 @@ export default function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-navy/5 hover:bg-primary/10 dark:bg-white/5 dark:hover:bg-primary/10 text-navy/70 hover:text-primary dark:text-white/70 dark:hover:text-primary transition-colors"
+                className="p-2 rounded-lg bg-white/5 hover:bg-primary/10 text-white/70 hover:text-primary transition-colors"
               >
                 <Twitter className="w-4 h-4" />
               </a>
               <a
                 href="mailto:contact@hivebotics.tech"
-                className="p-2 rounded-lg bg-navy/5 hover:bg-primary/10 dark:bg-white/5 dark:hover:bg-primary/10 text-navy/70 hover:text-primary dark:text-white/70 dark:hover:text-primary transition-colors"
+                className="p-2 rounded-lg bg-white/5 hover:bg-primary/10 text-white/70 hover:text-primary transition-colors"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -88,7 +88,7 @@ export default function Footer() {
           {/* Links Columns */}
           {columns.map((col) => (
             <div key={col.title} className="space-y-3.5">
-              <h4 className="font-bold text-xs uppercase tracking-widest text-navy dark:text-white">
+              <h4 className="font-bold text-xs uppercase tracking-widest text-white">
                 {col.title}
               </h4>
               <ul className="space-y-2">
@@ -96,7 +96,7 @@ export default function Footer() {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-xs font-semibold text-grayText hover:text-primary dark:text-mutedText dark:hover:text-primary transition-colors"
+                      className="text-xs font-semibold text-mutedText hover:text-primary transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -108,20 +108,20 @@ export default function Footer() {
         </div>
 
         {/* Footer Bottom */}
-        <div className="border-t border-navy/10 dark:border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-[11px] text-grayText dark:text-mutedText">
+        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-[11px] text-mutedText">
             © {currentYear} Hivebotics. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link
               href="/PrivacyPolicy"
-              className="text-[11px] text-grayText hover:text-primary dark:text-mutedText dark:hover:text-primary transition-colors"
+              className="text-[11px] text-mutedText hover:text-primary transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/TermsOfService"
-              className="text-[11px] text-grayText hover:text-primary dark:text-mutedText dark:hover:text-primary transition-colors"
+              className="text-[11px] text-mutedText hover:text-primary transition-colors"
             >
               Terms of Service
             </Link>

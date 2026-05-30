@@ -68,15 +68,12 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-40 transition-all duration-300 border-b border-navy/10 dark:border-white/5 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md">
+      <nav className="fixed top-0 left-0 w-full z-40 border-b border-white/5 bg-darkBg/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <img
-              src={theme === "dark"
-                ? "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691290ba8bd9a0702ef397bb/f0870349b_Hivebotics_White_TrBG.png"
-                : "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691290ba8bd9a0702ef397bb/582549df8_Hivebotics_Colored_TrBG.png"
-              }
+              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691290ba8bd9a0702ef397bb/f0870349b_Hivebotics_White_TrBG.png"
               alt="Hivebotics Logo"
               className="h-10 w-auto object-contain transition-transform group-hover:scale-[1.02]"
             />
@@ -90,7 +87,7 @@ export default function Navbar() {
                   <div>
                     <button
                       onClick={() => toggleDropdown(item.name)}
-                      className="flex items-center gap-1 font-semibold text-sm py-2 text-navy/80 hover:text-primary dark:text-white/80 dark:hover:text-primary transition-colors"
+                      className="flex items-center gap-1 font-semibold text-sm py-2 text-white/80 hover:text-primary dark:text-white/80 dark:hover:text-primary transition-colors"
                     >
                       {item.name}
                       <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === item.name ? "rotate-180" : ""}`} />
@@ -104,14 +101,14 @@ export default function Navbar() {
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: 15 }}
-                            className="absolute left-0 mt-2 w-52 rounded-xl p-2 border border-navy/10 dark:border-white/5 bg-white dark:bg-darkCard shadow-2xl z-10"
+                            className="absolute left-0 mt-2 w-52 rounded-xl p-2 border border-white/5 bg-darkCard shadow-2xl z-10"
                           >
                             {item.subItems.map((sub) => (
                               <Link
                                 key={sub.name}
                                 href={sub.href}
                                 onClick={() => setActiveDropdown(null)}
-                                className={`block w-full p-3 rounded-lg text-left text-xs font-semibold hover:bg-lightSectionBg dark:hover:bg-darkCardSecondary transition-colors ${pathname === sub.href ? "text-primary bg-lightSectionBg dark:bg-darkCardSecondary" : "text-navy dark:text-white"}`}
+                                className={`block w-full p-3 rounded-lg text-left text-xs font-semibold hover:bg-darkCardSecondary transition-colors ${pathname === sub.href ? "text-primary bg-darkCardSecondary" : "text-white"}`}
                               >
                                 {sub.name}
                               </Link>
@@ -124,7 +121,7 @@ export default function Navbar() {
                 ) : (
                   <Link
                     href={item.href || "/"}
-                    className={`font-semibold text-sm py-2 transition-colors ${pathname === item.href ? "text-primary" : "text-navy/80 hover:text-primary dark:text-white/80 dark:hover:text-primary"}`}
+                    className={`font-semibold text-sm py-2 transition-colors ${pathname === item.href ? "text-primary" : "text-white/80 hover:text-primary"}`}
                   >
                     {item.name}
                   </Link>
@@ -137,16 +134,9 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-4">
             <button
               onClick={() => setSearchOpen(true)}
-              className="p-2 rounded-lg bg-lightSectionBg dark:bg-darkCard hover:bg-navy/10 dark:hover:bg-white/10 transition-colors"
+              className="p-2 rounded-lg bg-darkCard hover:bg-white/10 transition-colors"
             >
-              <Search className="w-5 h-5" />
-            </button>
-
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-lightSectionBg dark:bg-darkCard hover:bg-navy/10 dark:hover:bg-white/10 transition-colors"
-            >
-              {theme === "dark" ? <Sun className="w-5 h-5 text-goldText" /> : <Moon className="w-5 h-5 text-navy" />}
+              <Search className="w-5 h-5 text-white" />
             </button>
 
             <Link
@@ -160,17 +150,10 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-3">
             <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-lightSectionBg dark:bg-darkCard"
-            >
-              {theme === "dark" ? <Sun className="w-5 h-5 text-goldText" /> : <Moon className="w-5 h-5 text-navy" />}
-            </button>
-
-            <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg bg-lightSectionBg dark:bg-darkCard"
+              className="p-2 rounded-lg bg-darkCard"
             >
-              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
             </button>
           </div>
         </div>
@@ -182,7 +165,7 @@ export default function Navbar() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden border-t border-navy/10 dark:border-white/5 bg-white dark:bg-darkBg overflow-hidden"
+              className="md:hidden border-t border-white/5 bg-darkBg overflow-hidden"
             >
               <div className="px-6 py-6 space-y-4">
                 {navItems.map((item) => (
